@@ -185,7 +185,7 @@ body{background:#d9f1ff;isolation:isolate}
 .farewell .brand-instagram:active{box-shadow:0 1px 0 #87325f;}
 
 /* V15.7: Marco estrella premium, exclusivamente en la fotografía principal. */
-.hero .depth-portrait{width:min(86vw,340px);perspective:1000px;margin:1px auto 0;isolation:isolate}
+.hero .depth-portrait{width:min(calc(100vw - 10px),430px);max-width:none;perspective:1000px;margin:1px 0 0;left:50%;transform:translateX(-50%);isolation:isolate}
 .hero .depth-portrait .depth-halo{inset:12% 7% 9%;border-radius:50%;background:radial-gradient(ellipse,#fff4b7b5 0%,#ffe26e50 43%,transparent 73%);box-shadow:none;opacity:1;filter:none}
 .hero .depth-portrait .star-portrait{aspect-ratio:360/344;display:block;overflow:visible;background:none;border:0;padding:0;border-radius:0;box-shadow:none;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-origin:center center;transition:transform .2s ease-out}
 .hero .depth-portrait .star-portrait::before,.hero .depth-portrait .star-portrait::after{display:none}
@@ -194,7 +194,7 @@ body{background:#d9f1ff;isolation:isolate}
 @keyframes star-premium-float{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-5px) rotate(.7deg)}}
 .star-assembly{transform-origin:center;transform-box:view-box}
 .hero .depth-portrait .s1{left:1%;top:26%;font-size:1.4rem}.hero .depth-portrait .s2{right:3%;bottom:8%;font-size:1.5rem}.hero .depth-portrait .s3{right:7%;top:13%;font-size:1.25rem}
-@media(max-width:380px){.hero .depth-portrait{width:min(87vw,310px)}}
+@media(max-width:380px){.hero .depth-portrait{width:min(calc(100vw - 10px),370px)}}
 @media(prefers-reduced-motion:reduce){.photo-animate .premium-star-svg{animation:none!important}.hero .depth-portrait .star-portrait{transform:none!important}}
 
 
