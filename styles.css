@@ -214,3 +214,6 @@ body{background:#d9f1ff;isolation:isolate}
 .welcome .envelope .letter-premium .letter-bottom{position:absolute;bottom:0;left:11px;right:11px;height:4px;display:flex;gap:2px;border-radius:3px 3px 0 0;overflow:hidden;}
 .letter-bottom i{flex:1;background:#e83b40}.letter-bottom i:nth-child(2){background:#f4c52b}.letter-bottom i:nth-child(3){background:#35b45e}.letter-bottom i:nth-child(4){background:#2879d3}
 @media(max-width:360px){.welcome .envelope .letter-premium{padding:6px 8px 10px;gap:3px}.welcome .letter-premium .letter-logo{width:min(84%,190px)}}
+
+/* V15.10.1: evitar expansión de la cuadrícula al ampliar la estrella. */
+.hero{grid-template-columns:minmax(0,1fr)}.hero-inner{min-width:0}
