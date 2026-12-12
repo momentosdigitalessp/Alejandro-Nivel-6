@@ -183,3 +183,34 @@ body{background:#d9f1ff;isolation:isolate}
 .farewell .brand-instagram .brand-text strong,.farewell .brand-instagram .brand-text span,.farewell .brand-instagram svg:first-child,.farewell .brand-instagram svg:last-child{color:#fff;}
 @media(hover:hover){.farewell .brand-instagram:hover{filter:brightness(1.06);box-shadow:0 4px 0 #87325f,0 6px 12px #71385a25;}}
 .farewell .brand-instagram:active{box-shadow:0 1px 0 #87325f;}
+
+/* V15.7: Marco estrella premium, exclusivamente en la fotografía principal. */
+.hero .depth-portrait{width:min(86vw,340px);perspective:1000px;margin:1px auto 0;isolation:isolate}
+.hero .depth-portrait .depth-halo{inset:12% 7% 9%;border-radius:50%;background:radial-gradient(ellipse,#fff4b7b5 0%,#ffe26e50 43%,transparent 73%);box-shadow:none;opacity:1;filter:none}
+.hero .depth-portrait .star-portrait{aspect-ratio:360/344;display:block;overflow:visible;background:none;border:0;padding:0;border-radius:0;box-shadow:none;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-origin:center center;transition:transform .2s ease-out}
+.hero .depth-portrait .star-portrait::before,.hero .depth-portrait .star-portrait::after{display:none}
+.premium-star-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 9px #77500d38)}
+.photo-animate .premium-star-svg{animation:star-premium-float 6.5s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes star-premium-float{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-5px) rotate(.7deg)}}
+.star-assembly{transform-origin:center;transform-box:view-box}
+.hero .depth-portrait .s1{left:1%;top:26%;font-size:1.4rem}.hero .depth-portrait .s2{right:3%;bottom:8%;font-size:1.5rem}.hero .depth-portrait .s3{right:7%;top:13%;font-size:1.25rem}
+@media(max-width:380px){.hero .depth-portrait{width:min(87vw,310px)}}
+@media(prefers-reduced-motion:reduce){.photo-animate .premium-star-svg{animation:none!important}.hero .depth-portrait .star-portrait{transform:none!important}}
+
+
+/* V15.8: carta de bienvenida premium, sin alterar la apertura ni el resto de la invitación. */
+.welcome .envelope .letter-premium{box-sizing:border-box;isolation:isolate;justify-content:center;gap:clamp(3px,1vw,7px);padding:8px 12px 13px;border:3px solid transparent;border-radius:12px;background:linear-gradient(155deg,#fffef8 0%,#f4fbff 58%,#e8f5ff 100%) padding-box,linear-gradient(135deg,#e83839 0%,#e83839 25%,#ffd34a 25%,#ffd34a 50%,#35ac5a 50%,#35ac5a 75%,#2f7bd9 75%) border-box;box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px #d2e3f3,0 5px 0 #184f8c3b,0 10px 24px #1c477a38;}
+.welcome .letter-premium::before,.welcome .letter-premium::after{content:"";position:absolute;z-index:-1;width:38%;aspect-ratio:1;pointer-events:none;opacity:.38;}
+.welcome .letter-premium::before{top:0;left:0;border-radius:9px 0 100% 0;background:radial-gradient(ellipse at 0 0,#b9e8ff,transparent 74%);}
+.welcome .letter-premium::after{right:0;bottom:0;border-radius:100% 0 9px 0;background:radial-gradient(ellipse at 100% 100%,#c2efc5,transparent 72%);}
+.welcome .envelope .letter-premium span{position:static;}
+.welcome .envelope .letter-premium .letter-top{display:flex;align-items:center;justify-content:center;gap:5px;}
+.letter-premium .letter-star{display:block;width:clamp(19px,5.2vw,29px);height:auto;flex:none;filter:drop-shadow(0 2px 1px #9b640b33);}
+.welcome .letter-premium .letter-level{color:#fff;background:linear-gradient(#3982d9,#2156a9);box-shadow:0 2px 0 #174482,inset 0 1px 0 #ffffff55;border:1px solid #1b58a4;border-radius:999px;padding:3px 8px;font:700 clamp(8px,2.4vw,11px)/1.15 var(--mario);letter-spacing:.07em;white-space:nowrap;}
+.welcome .letter-premium .letter-greeting{font:600 clamp(10px,3vw,15px)/1.15 var(--mario);color:#174783;letter-spacing:0;white-space:nowrap;}
+.welcome .letter-premium .letter-logo{display:block;line-height:0;width:min(90%,215px);margin:1px auto;}
+.letter-premium .letter-logo-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 2px #23466c22);}
+.welcome .letter-premium .letter-sub{font:700 clamp(7px,2vw,10px)/1.1 var(--body);letter-spacing:.065em;color:#315b84;white-space:nowrap;}
+.welcome .envelope .letter-premium .letter-bottom{position:absolute;bottom:0;left:11px;right:11px;height:4px;display:flex;gap:2px;border-radius:3px 3px 0 0;overflow:hidden;}
+.letter-bottom i{flex:1;background:#e83b40}.letter-bottom i:nth-child(2){background:#f4c52b}.letter-bottom i:nth-child(3){background:#35b45e}.letter-bottom i:nth-child(4){background:#2879d3}
+@media(max-width:360px){.welcome .envelope .letter-premium{padding:6px 8px 10px;gap:3px}.welcome .letter-premium .letter-logo{width:min(84%,190px)}}
