@@ -1,0 +1,6 @@
+Repositorio: Alejandro-Nivel-6
+Cuenta: momentosdigitalessp
+Subir todos los archivos y carpetas de este ZIP directamente a la raíz del repositorio.
+Settings > Pages > Deploy from a branch > main > / (root) > Save.
+URL prevista: https://momentosdigitalessp.github.io/Alejandro-Nivel-6/
+La vista previa de WhatsApp depende de la publicación y caché de WhatsApp.

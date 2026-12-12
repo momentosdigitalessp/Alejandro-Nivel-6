@@ -1,0 +1,9 @@
+SUPER ALEJANDRO – NIVEL 6 | V15.5 Super Premium
+
+1. Extrae el ZIP completo.
+2. Abre la carpeta alejandro-nivel-6 en Visual Studio Code.
+3. Abre index.html con Live Server.
+4. Si tenías otra versión abierta, usa Ctrl + F5.
+
+La música, fotografías e ilustraciones están incluidas. Las fuentes de Google y los enlaces a servicios externos requieren conexión.
+Firma compacta con colores de Instagram. No se ha publicado en GitHub.
