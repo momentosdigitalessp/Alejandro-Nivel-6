@@ -152,7 +152,7 @@ body{background:#d9f1ff;isolation:isolate}
 @keyframes coinRainSpin{0%{transform:perspective(180px) rotateY(0deg)}100%{transform:perspective(180px) rotateY(360deg)}}
 .coin-rain.is-paused .rain-drop,.coin-rain.is-paused .rain-coin{animation-play-state:paused}
 @media(max-width:650px){.coin-rain{opacity:.66}.rain-drop:nth-child(n+9){display:none}.rain-drop{width:calc(var(--size)*.82);height:calc(var(--size)*.95)}}
-@media(prefers-reduced-motion:reduce){.coin-rain{display:none!important}}
+/* La lluvia reducida se controla al final de la hoja. */
 
 
 /* V15.2: logotipo personalizado, trazado vectorial y entrada por letra. */
@@ -260,3 +260,65 @@ body{background:#d9f1ff;isolation:isolate}
 @keyframes age-metal-sweep{0%,18%{transform:translateX(0)}42%,100%{transform:translateX(235px)}}
 @keyframes age-gold-sparkle{0%,100%{opacity:.48;transform:scale(.76)}50%{opacity:1;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.hero .age-super .age-gold-svg,.age-metal-shine,.age-glint{animation:none!important;}}
+
+/* V15.16 · estrella reversible */
+.hero .depth-portrait .star-portrait{width:100%;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:block;position:relative;}
+.star-turn{display:block;width:100%;height:100%;transform:perspective(850px) rotateY(var(--star-angle,0deg)) translateZ(var(--star-lift,0px));transform-origin:50% 50%;pointer-events:none;}
+.star-portrait.star-turning .star-turn{will-change:transform;}
+.star-portrait .star-obverse,.star-portrait .star-reverse{pointer-events:none;}
+.star-flip-hint{display:inline-flex;align-items:center;justify-content:center;max-width:95%;margin:-12px auto 8px;padding:5px 12px;border-radius:999px;border:1px solid #bd871f;background:linear-gradient(#fff9dc,#ffe68d);box-shadow:0 3px 0 #c08c24;color:#204c88;font:600 clamp(.72rem,3vw,.88rem)/1.25 var(--mario);position:relative;}
+/* El giro de estrella es una interacción voluntaria; su duración se adapta en JS. */
+
+/* V15.17: título de cumpleaños adaptable a pantallas estrechas. */
+@media(max-width:390px){.hero h1 em{font-size:.88em;letter-spacing:-.045em}}
+
+/* V15.20: mismo marco, dimensiones y giro que las otras tarjetas. */
+.gallery .flip.wide .rear-toad{position:absolute;inset:0;width:100%;height:100%;padding:clamp(10px,3vw,19px);gap:clamp(7px,2vw,12px);justify-content:center;box-sizing:border-box;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fff 0%,transparent 56%),linear-gradient(155deg,#f1f9ff,#d7ecff);}
+.gallery .flip.wide .rear-toad .card-mascot{width:57%;max-width:148px;height:44%;flex:0 0 44%;object-fit:contain;filter:drop-shadow(0 5px 4px #1f49723a);}
+.gallery .flip.wide .rear-toad .card-kicker{font-size:clamp(.68rem,2.6vw,.83rem);letter-spacing:.1em;}
+.gallery .flip.wide .rear-toad em{font-size:clamp(1rem,4.2vw,1.4rem);line-height:1.15;max-width:19ch;}
+.gallery .flip.wide .rear-toad small{font-size:clamp(.65rem,2.5vw,.78rem);margin-top:3px;}
+
+/* V15.22: interacción táctil estable y capa de monedas visible. */
+#coin-rain{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;contain:layout paint;opacity:.88;transform:none;}
+#coin-rain *{pointer-events:none;}
+#coin-rain .rain-drop{animation-name:coinRainFallMobile;}
+#coin-rain .rain-coin{animation-name:coinRainSpinMobile;}
+@keyframes coinRainFallMobile{0%{transform:translate3d(0,-45px,0) rotate(-9deg)}50%{transform:translate3d(var(--sway),50vh,0) rotate(5deg)}100%{transform:translate3d(0,calc(100vh + 45px),0) rotate(-9deg)}}
+@keyframes coinRainSpinMobile{0%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.18)}50%{transform:scaleX(.92)}}
+/* V15.23: ocho trayectorias repartidas por todo el ancho, también en el centro. */
+@media(max-width:650px){
+ #coin-rain{opacity:.88;}
+ #coin-rain .rain-drop{width:clamp(15px,4.6vw,19px);height:clamp(17px,5.2vw,22px);right:auto;--sway:5px!important;}
+ #coin-rain .rain-drop:nth-child(1){left:4%;}
+ #coin-rain .rain-drop:nth-child(2){left:88%;--sway:-5px!important;}
+ #coin-rain .rain-drop:nth-child(3){left:29%;}
+ #coin-rain .rain-drop:nth-child(4){left:63%;--sway:-5px!important;}
+ #coin-rain .rain-drop:nth-child(5){left:16%;}
+ #coin-rain .rain-drop:nth-child(6){left:76%;--sway:-5px!important;}
+ #coin-rain .rain-drop:nth-child(7){left:43%;}
+ #coin-rain .rain-drop:nth-child(8){left:51%;--sway:-5px!important;}
+ #coin-rain .rain-drop:nth-child(n+9){display:none;}
+}
+@media(prefers-reduced-motion:reduce){
+ #coin-rain:not(.motion-enabled) .rain-drop{animation:none!important;display:none;}
+ #coin-rain:not(.motion-enabled) .rain-coin{animation:none!important;}
+}
+.motion-coins{display:block;width:max-content;max-width:90%;margin:4px auto 12px;padding:6px 12px;border:1px solid #bd871f;border-radius:20px;background:#fff8d6;color:#204c88;font:600 .74rem/1.3 var(--mario);}
+.hero .depth-portrait #star-flip{transform:none!important;transition:none!important;touch-action:pan-y;-webkit-tap-highlight-color:transparent;}
+#star-flip .star-turn{transform-origin:50% 50%;transform:perspective(850px) rotateY(var(--star-angle,0deg)) translateZ(var(--star-lift,0px));-webkit-transform:perspective(850px) rotateY(var(--star-angle,0deg)) translateZ(var(--star-lift,0px));pointer-events:none;}
+#star-flip.star-turning .premium-star-svg{animation-play-state:paused;}
+.depth-portrait .depth-halo,.depth-portrait .little-star{pointer-events:none;}
+#star-flip .star-obverse,#star-flip .star-reverse{pointer-events:none;}
+
+/* V15.25: inicia las monedas solo al mostrar la invitación. */
+#coin-rain:not(.rain-started){display:none!important;}
+
+
+/* V15.26: indicaciones compactas, conservando su estilo dorado. */
+#star-flip-hint{font-size:clamp(.60rem,2.35vw,.72rem);line-height:1.2;padding:3px 8px;margin:-10px auto 5px;max-width:92%;box-shadow:0 2px 0 #c08c24;}
+/* V15.27: mismo acabado, tipografía y proporciones en ambos controles. */
+#star-flip-hint,#motion-coins{font:600 clamp(.60rem,2.35vw,.72rem)/1.2 var(--mario);padding:3px 8px;min-height:24px;box-sizing:border-box;border:1px solid #bd871f;border-radius:999px;background:linear-gradient(#fff9dc,#ffe68d);box-shadow:0 2px 0 #c08c24;color:#204c88;text-align:center;max-width:92%;}
+#motion-coins{margin:5px auto 8px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#motion-coins:active{transform:translateY(1px);box-shadow:0 1px 0 #c08c24;}
+#motion-coins[hidden]{display:none!important;}
