@@ -1,3 +1,4 @@
+
 'use strict';const $=id=>document.getElementById(id);const audio=$('piano');let opened=false;for(let i=0;i<22;i++){const s=document.createElement('span');s.textContent=i%3?'✧':'✦';s.style.cssText=`left:${(i*37+9)%100}%;top:${(i*61+5)%100}%;font-size:${10+i%4*4}px;animation-delay:${-i*.31}s`; $('sparkles').append(s)}
 function musicState(){const on=!audio.paused;$('music').setAttribute('aria-pressed',String(on));$('music').setAttribute('aria-label',on?'Silenciar música y efectos':'Activar música y efectos');$('music').title=on?'Silenciar música y efectos':'Activar música y efectos';if(fxGain)fxGain.gain.value=on?1:0;$('music').textContent=on?'♫':'♪';}audio.volume=.55;['play','pause','error'].forEach(e=>audio.addEventListener(e,musicState));$('open').addEventListener('click',()=>{if(opened)return;opened=true;audio.play().catch(musicState);$('open').classList.add('opening');setTimeout(()=>{$('welcome').hidden=true;enterWorld();musicState()},2750)});$('music').addEventListener('click',()=>audio.paused?audio.play().catch(musicState):audio.pause());$('full').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('Pantalla completa no disponible en este navegador.')}catch{alert('Pantalla completa no disponible.')}});
 const eventDate=new Date('2027-03-12T15:00:00-05:00').getTime();function tick(){let t=Math.max(0,Math.floor((eventDate-Date.now())/1000));const values=[Math.floor(t/86400),Math.floor(t%86400/3600),Math.floor(t%3600/60),t%60];['days','hours','minutes','seconds'].forEach((id,i)=>{const el=$(id),next=String(values[i]).padStart(2,'0');if(el.textContent!==next){el.textContent=next;if(!document.hidden&&!$('invitation').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.classList.remove('digit-pop');void el.offsetWidth;el.classList.add('digit-pop');}}});if(!t)$('countmsg').textContent='¡Ha llegado el día de mi cumpleaños!'}tick();setInterval(tick,1000);
@@ -36,3 +37,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a.btn,a.s
 
 // Suspend decorative animation while the tab is not visible.
 document.addEventListener('visibilitychange',()=>document.getElementById('coin-rain').classList.toggle('is-paused',document.hidden));
+
+// V15.11: animación discreta de las frases al entrar en pantalla, una sola vez.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const phraseObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('phrase-enter');phraseObserver.unobserve(entry.target);}}},{threshold:.25});
+ document.querySelectorAll('.premium-callout,.premium-phrase').forEach(el=>phraseObserver.observe(el));
+}
+
