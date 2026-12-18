@@ -1,2 +1,1 @@
-V15.29 Super Premium — compatibilidad de la apertura con WebViews y movimiento reducido.
-La carta siempre sale del sobre y permanece visible antes de entrar a la invitación. En movimiento reducido se conserva una apertura suave, sin zoom fuerte.
+V15.30 Super Premium — apertura 3D voluntaria también en WhatsApp. El sello inicia todos los efectos; si el dispositivo pide movimiento reducido, se ofrece además una apertura suave. Se mantiene la invitación aprobada.
