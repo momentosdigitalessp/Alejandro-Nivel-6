@@ -397,6 +397,4 @@ body{background:#d9f1ff;isolation:isolate}
 
 
 /* V15.30 · el sello es la elección explícita de la experiencia 3D; modo suave accesible. */
-#welcome .gentle-open{display:block;margin:-13px auto 10px;padding:4px 10px;border:1px solid #b7ccdc;border-radius:999px;background:#f8fcffbd;color:#28577f;font:600 .69rem/1.2 var(--body);cursor:pointer}
-#welcome .gentle-open[hidden]{display:none!important}
 #coin-rain.rain-started:not(.motion-enabled){display:none!important}

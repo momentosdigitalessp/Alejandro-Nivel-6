@@ -1,1 +1,1 @@
-V15.30 Super Premium — apertura 3D voluntaria también en WhatsApp. El sello inicia todos los efectos; si el dispositivo pide movimiento reducido, se ofrece además una apertura suave. Se mantiene la invitación aprobada.
+V15.31 Super Premium — misma experiencia 3D aprobada en WhatsApp, sin el botón alternativo de apertura suave en la portada.
