@@ -1,3 +1,2 @@
-V15.28 Super Premium — prueba de sobre y carta cinematográfica.
-Abre index.html con Live Server. Toca el sello dorado: se libera, se abre la solapa, sale la carta completa y se presenta antes de entrar al mundo de la invitación.
-Se conserva la V15.27 para el resto de la experiencia. No se ha publicado esta prueba.
+V15.29 Super Premium — compatibilidad de la apertura con WebViews y movimiento reducido.
+La carta siempre sale del sobre y permanece visible antes de entrar a la invitación. En movimiento reducido se conserva una apertura suave, sin zoom fuerte.

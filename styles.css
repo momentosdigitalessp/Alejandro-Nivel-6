@@ -385,4 +385,22 @@ body{background:#d9f1ff;isolation:isolate}
 @keyframes spAuraLeave{to{opacity:0}}
 @media(max-height:690px){#welcome{padding:20px 16px}#welcome .welcome-inner h1{font-size:clamp(2.1rem,7vw,3rem);margin:8px 0 12px}#welcome .envelope-stage{width:min(90%,350px);margin-top:22px}#welcome .welcome-art img{max-height:90px}#welcome .crew-strip{margin-top:8px}#welcome .tap{margin:18px 0 6px}}
 @media(max-width:360px){#welcome .envelope .letter-premium{gap:2px;padding:6px 10px 10px}#welcome .letter-premium .letter-logo{width:min(82%,190px)}}
-@media(prefers-reduced-motion:reduce){#welcome .envelope,#welcome .envelope * ,#welcome.cinema-opening .welcome-inner> :not(.envelope-stage){animation:none!important;transition:none!important}#welcome.cinema-opening .envelope-stage{transform:none}}
+/* V15.29: apertura iniciada por un toque, también en WebViews con movimiento reducido.
+   Conserva los tiempos de lectura; evita el zoom grande y los efectos ambientales. */
+@media(prefers-reduced-motion:reduce){
+ #welcome .envelope:not(.opening){animation:none!important;}
+ #welcome.cinema-opening .welcome-inner> :not(.envelope-stage){animation:spWelcomeDim .65s ease both!important}
+ #welcome.cinema-opening .envelope-stage{transform:translateY(var(--open-shift,0px));transition:transform .75s ease}
+ #welcome .envelope.opening .letter{animation-name:spLetterRevealGentle}
+ #welcome .envelope.opening .envelope-sparks i{animation:none!important;}
+ #portal:not([hidden]){display:grid!important;}
+ #portal .portal-inner,#portal .warp-tube{animation:none!important;}
+}
+@keyframes spLetterRevealGentle{
+ 0%{transform:translateY(0);z-index:2}
+ 30%{transform:translateY(-112%);z-index:2}
+ 30.1%{transform:translateY(-112%);z-index:7}
+ 52%,83%{transform:translateY(-51%);z-index:7;opacity:1}
+ 100%{transform:translateY(-51%);z-index:7;opacity:0}
+}
+
