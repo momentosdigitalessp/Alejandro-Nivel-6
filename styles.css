@@ -398,3 +398,30 @@ body{background:#d9f1ff;isolation:isolate}
 
 /* V15.30 · el sello es la elección explícita de la experiencia 3D; modo suave accesible. */
 #coin-rain.rain-started:not(.motion-enabled){display:none!important}
+
+
+/* V15.32 — final mission and discreet studio signature */
+#mission .stage-panel{overflow:visible}
+#mission .skip{display:block;margin:16px auto 0;border:0;background:none;color:#31536f;text-decoration:underline;font-size:.83rem;min-height:44px;cursor:pointer;touch-action:manipulation}
+#mission .skip[hidden],#mission [hidden]{display:none!important}
+#mission .block{position:relative;overflow:visible}
+#mission .block.won{background:linear-gradient(#e4c48b,#b78b44);color:#fff8c5;border-color:#a67b40;box-shadow:0 4px 0 #86602f,inset 0 2px #fff1b6}
+.mission-jump{position:absolute;left:50%;top:0;pointer-events:none;width:27px;height:34px;border-radius:50%;border:3px solid #bd7b0c;background:radial-gradient(ellipse,#ffe780 35%,#d79713 40%,#ffda4c 60%);animation:missionJump .65s ease-out forwards;z-index:20}
+@keyframes missionJump{0%{transform:translate(-50%,0) scale(.6)}55%{transform:translate(-50%,-80px) scale(1.2) rotateY(180deg)}100%{transform:translate(-50%,-110px) scale(.8) rotateY(360deg);opacity:0}}
+#mission #reward:not([hidden]),#mission #confirmation:not([hidden]){animation:missionArrive .65s cubic-bezier(.2,.8,.3,1) both}
+@keyframes missionArrive{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:none}}
+#mission #confirmation{margin-top:20px;border-top:1px solid #e4c66e;padding-top:20px;scroll-margin-top:50px}
+#mission #rsvp{display:grid;gap:10px;text-align:left}
+#mission #rsvp input,#mission #rsvp select{width:100%;min-width:0;padding:12px;border:1px solid #b8cbd8;border-radius:12px;background:white;color:#23466c}
+#mission #rsvp .btn{width:100%;margin:8px 0;background:linear-gradient(#36c878,#13834b);color:white;border:0;border-radius:16px;padding:14px;box-shadow:0 5px 0 #09653a;font-weight:700}
+.farewell .mdsp-signature{margin:24px auto 12px;display:grid;justify-items:center;gap:5px;color:#31536f}
+.farewell .mdsp-signature>strong{font:700 .9rem/1.3 var(--body);letter-spacing:.025em}
+.farewell .mdsp-signature>small{font-size:.72rem;line-height:1.4;margin:0}
+.mdsp-social{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px}
+.mdsp-social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:white;text-decoration:none;box-shadow:0 3px 0 #173f5430,0 4px 10px #173f5420,inset 0 1px 1px #ffffff80;transition:transform .15s ease}
+.mdsp-social a:active{transform:translateY(2px);box-shadow:0 1px 0 #173f5430}
+.mdsp-social a:focus-visible{outline:2px solid #225aa4;outline-offset:3px}
+.mdsp-social svg{width:21px;height:21px}
+.mdsp-social .mdsp-ig{background:linear-gradient(140deg,#7c42c9,#d43975 65%,#eea04c)}
+.mdsp-social .mdsp-wa{background:linear-gradient(#46cd7f,#159859)}
+@media(prefers-reduced-motion:reduce){html:not(.motion-full) .mission-jump,html:not(.motion-full) #mission #reward,html:not(.motion-full) #mission #confirmation{animation:none!important}}
